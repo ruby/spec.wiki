@@ -63,3 +63,19 @@ git push
 ```
 
 Wait for [Travis-CI](https://travis-ci.org/ruby/spec), and fix if there is any problem.
+
+Merge back to jruby
+```bash
+cd ../jruby
+git checkout master
+git pull
+git subtree pull -P spec/ruby --squash https://github.com/ruby/rubyspec.git master
+
+# If there are conflicts, you might use
+git checkout --theirs FILE
+git add FILE
+
+# Add "RubySpec" between "Merge" and "commit", so that it looks like:
+# Merge RubySpec commit 'sha...'
+
+```
