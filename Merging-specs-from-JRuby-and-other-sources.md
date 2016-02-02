@@ -3,19 +3,16 @@ The procedure is the following.
 
 # 1. Merging new specs from JRuby
 
-Create a clone of jruby/jruby just for this purpose.
+Create a clone of jruby/jruby just for this purpose:
 ```bash
 git clone https://github.com/jruby/jruby.git jruby-spec
 cd jruby-spec
 ```
 
-Extract the commit and push them on a branch of the local rubyspec repo.
+Extract the commit and push them on a branch of the local rubyspec repo:
 ```bash
 git checkout master
 git pull
-
-LAST_MERGE=`git log --grep='Merge.*commit' -n 1 --format=%H master -- spec/ruby`
-echo $LAST_MERGE
 
 BRANCH=specs-`date +%F`
 git checkout -b $BRANCH
@@ -26,7 +23,7 @@ git filter-branch -f --subdirectory-filter spec/ruby f10ab6988d...
 git push -f ../rubyspec $BRANCH:jruby
 ```
 
-Integrate the new specs on top of master
+Integrate the new specs on top of master:
 ```bash
 cd ../rubyspec
 git checkout master
@@ -46,7 +43,7 @@ git rebase -i master
 git diff HEAD^
 ```
 
-Test if all specs pass on MRI latest release and 2.0.0
+Test if all specs pass on MRI latest release and 2.0.0:
 ```bash
 chruby 2.3.0
 ../mspec/bin/mspec .
@@ -57,7 +54,7 @@ chruby 2.0.0
 # If you get failures, commit fixes on top until everything passes.
 ```
 
-Merge to master and push
+Merge to master and push:
 ```bash
 git checkout master
 git merge --ff-only jruby-rebased
