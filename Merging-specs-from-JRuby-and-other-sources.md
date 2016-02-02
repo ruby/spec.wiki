@@ -9,7 +9,7 @@ git clone https://github.com/jruby/jruby.git jruby-spec
 cd jruby-spec
 ```
 
-Let's extract the commit and push them on a branch of the rubyspec repo.
+Extract the commit and push them on a branch of the local rubyspec repo.
 ```bash
 git checkout master
 git pull
@@ -26,7 +26,7 @@ git filter-branch -f --subdirectory-filter spec/ruby f10ab6988d...
 git push -f ../rubyspec $BRANCH:jruby
 ```
 
-Let's integrate them in the specs
+Integrate the new specs on top of master
 ```bash
 cd ../rubyspec
 git checkout master
