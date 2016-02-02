@@ -64,3 +64,5 @@ git merge --ff-only jruby-rebased
 
 git push
 ```
+
+Wait for Travis-CI, and fix if there is any problem.
