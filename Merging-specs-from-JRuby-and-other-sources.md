@@ -14,7 +14,7 @@ Let's extract the commit and push them on a branch of the rubyspec repo.
 git checkout master
 git pull
 
-LAST_MERGE=`git log --grep='Merge.*commit' -n 1 --format=%H origin/master -- spec/ruby`
+LAST_MERGE=`git log --grep='Merge.*commit' -n 1 --format=%H master -- spec/ruby`
 echo $LAST_MERGE
 
 BRANCH=specs-`date +%F`
