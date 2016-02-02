@@ -42,4 +42,25 @@ git rebase --onto master $LAST_MERGE
 git log -p master...
 # and in the other
 git rebase -i master
+# You can check the diff of the commit you are rewording with
+git diff HEAD^
+```
+
+Test if all specs pass on MRI latest release and 2.0.0
+```bash
+chruby 2.3.0
+../mspec/bin/mspec .
+
+chruby 2.0.0
+../mspec/bin/mspec .
+
+# If you get failures, commit fixes on top until everything passes.
+```
+
+Merge to master and push
+```bash
+git checkout master
+git merge --ff-only jruby-rebased
+
+git push
 ```
