@@ -1,7 +1,7 @@
 Once per month, specs from all sources are merged together in this repo.
-Specs from Opal are directly merged in this repo, so there is nothing special to do.
 
 The procedure is the following.
+Specs from Opal are directly merged in this repo, so there is nothing special to do.
 
 # 1. Merging new specs from JRuby
 
