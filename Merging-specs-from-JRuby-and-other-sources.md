@@ -20,7 +20,7 @@ echo $LAST_MERGE
 BRANCH=specs-`date +%F`
 git checkout -b $BRANCH
 
-git filter-branch -f --subdirectory-filter spec/ruby f10ab6988d360913abc24b019d83bf136ecc05c8...
+git filter-branch -f --subdirectory-filter spec/ruby f10ab6988d...
 
 # Assuming the rubyspec repo is in the parent dir
 git push -f ../rubyspec $BRANCH:jruby
