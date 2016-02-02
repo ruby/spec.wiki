@@ -77,5 +77,7 @@ git add FILE
 
 # Add "RubySpec" between "Merge" and "commit", so that it looks like:
 # Merge RubySpec commit 'sha...'
-
+git push
 ```
+
+Add tags for new failing specs
