@@ -11,7 +11,7 @@ git clone https://github.com/jruby/jruby.git jruby-spec
 cd jruby-spec
 ```
 
-Extract the commit and push them on a branch of the local rubyspec repo:
+Extract the commits and push them on a branch of the local rubyspec repo:
 ```bash
 git checkout master
 git pull
