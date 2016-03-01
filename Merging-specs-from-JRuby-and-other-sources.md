@@ -22,7 +22,7 @@ git checkout -b $SPECS_BRANCH
 git filter-branch -f --subdirectory-filter spec/ruby f10ab6988d...
 
 # Assuming the rubyspec repo is in the parent dir
-git push -f ../rubyspec $SPECS_BRANCH:jruby
+git push ../rubyspec $SPECS_BRANCH:jruby
 ```
 
 Integrate the new specs on top of master:
@@ -31,6 +31,7 @@ cd ../rubyspec
 git checkout master
 git pull
 
+git branch -D jruby-rebased
 git checkout -b jruby-rebased jruby
 LAST_MERGE=`git log --grep='Merge.*commit' -n 1 --format=%H`       
 echo $LAST_MERGE
