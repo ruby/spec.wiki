@@ -65,7 +65,7 @@ git merge --ff-only jruby-rebased
 git push
 ```
 
-Wait for [Travis-CI](https://travis-ci.org/ruby/spec), and fix if there is any problem.
+Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds), and fix if there is any problem.
 
 Merge back to jruby
 ```bash
