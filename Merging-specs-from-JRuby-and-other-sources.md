@@ -22,7 +22,7 @@ git checkout -b $SPECS_BRANCH
 git filter-branch -f --subdirectory-filter spec/ruby f10ab6988d...
 
 # Assuming the rubyspec repo is in the parent dir
-git push -f ../rubyspec $SPECS_BRANCH:jruby
+git push -f ../rubyspec ${SPECS_BRANCH}:jruby
 ```
 
 Integrate the new specs on top of master:
