@@ -84,3 +84,12 @@ git push
 ```
 
 Add tags for new failing specs
+```bash
+# JRuby
+bin/jruby spec/mspec/bin/mspec run -G fails -G slow :core
+bin/jruby spec/mspec/bin/mspec tag --add fails spec/ruby/SOME/SPEC_spec.rb
+
+# JRuby+Truffle
+tool/jt.rb test fast
+tool/jt.rb tag spec/ruby/SOME/SPEC_spec.rb
+```
