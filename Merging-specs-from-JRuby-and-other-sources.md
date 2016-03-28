@@ -88,8 +88,8 @@ git push
 Add tags for new failing specs
 ```bash
 # JRuby
-bin/jruby spec/mspec/bin/mspec run -Gfails -Gslow :core
-bin/jruby spec/mspec/bin/mspec tag -Gfails --add fails spec/ruby/SOME/SPEC_spec.rb
+bin/jruby spec/mspec/bin/mspec run -Gfails -Gcritical -Gslow :core
+bin/jruby spec/mspec/bin/mspec tag -Gfails -Gcritical -Gslow --add fails spec/ruby/SOME/SPEC_spec.rb
 
 # JRuby+Truffle
 tool/jt.rb test fast
