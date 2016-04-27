@@ -86,10 +86,10 @@ git pull
 SPECS_BRANCH=specs-`date +%F`
 git checkout -b $SPECS_BRANCH
 
-git filter-branch -f --subdirectory-filter spec/ruby f10ab6988d...
+git filter-branch -f --subdirectory-filter spec/ruby
 
 # Assuming the rubyspec repo is in the parent dir
-git push -f ../rubyspec ${SPECS_BRANCH}:jruby
+git push -f ../rubyspec ${SPECS_BRANCH}:rbx
 ```
 
 Integrate the new specs on top of master:
@@ -98,8 +98,8 @@ cd ../rubyspec
 git checkout master
 git pull
 
-git branch -D jruby-rebased
-git checkout -b jruby-rebased jruby
+git branch -D rbx-rebased
+git checkout -b rbx-rebased rbx
 
 # LAST_MERGE is the parent of the first new spec commit
 LAST_MERGE=`git log --grep='Merge.*commit' -n 1 --format=%H`       
