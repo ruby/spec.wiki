@@ -102,8 +102,13 @@ git pull
 git branch -D rbx-rebased
 git checkout -b rbx-rebased rbx
 
-# LAST_MERGE is the parent of the first new spec commit
-LAST_MERGE=`git log --grep='Merge.*commit' -n 1 --format=%H`       
+# We need to find the last commit that was merged in ruby/spec
+# For that,
+cd ../rubinius-spec
+git log --oneline --decorate
+# Copy the commit message corresponding to the last specs branch
+cd ../rubyspec
+LAST_MERGE=`git log --grep='<PASTED MESSAGE>' -n 1 --format=%H`
 echo $LAST_MERGE
 
 git rebase --onto master $LAST_MERGE
