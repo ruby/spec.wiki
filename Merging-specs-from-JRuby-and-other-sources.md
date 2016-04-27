@@ -137,7 +137,7 @@ git push
 Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds), and fix if there is any problem.
 
 
-# 2. Merging back to JRuby
+# 3. Merging back to JRuby
 
 ```bash
 cd ../jruby
