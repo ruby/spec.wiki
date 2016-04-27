@@ -69,7 +69,76 @@ git push
 
 Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds), and fix if there is any problem.
 
-Merge back to jruby
+
+# 2. Merging new specs from Rubinius
+
+Create a clone of jruby/jruby just for this purpose:
+```bash
+git clone https://github.com/jruby/jruby.git jruby-spec
+cd jruby-spec
+```
+
+Extract the commits and push them on a branch of the local rubyspec repo:
+```bash
+git checkout master
+git pull
+
+SPECS_BRANCH=specs-`date +%F`
+git checkout -b $SPECS_BRANCH
+
+git filter-branch -f --subdirectory-filter spec/ruby f10ab6988d...
+
+# Assuming the rubyspec repo is in the parent dir
+git push -f ../rubyspec ${SPECS_BRANCH}:jruby
+```
+
+Integrate the new specs on top of master:
+```bash
+cd ../rubyspec
+git checkout master
+git pull
+
+git branch -D jruby-rebased
+git checkout -b jruby-rebased jruby
+
+# LAST_MERGE is the parent of the first new spec commit
+LAST_MERGE=`git log --grep='Merge.*commit' -n 1 --format=%H`       
+echo $LAST_MERGE
+
+git rebase --onto master $LAST_MERGE
+
+# Clean up the commit messages, in one terminal use:
+git log -p master...
+# and in the other
+git rebase -i master
+# You can check the diff of the commit you are rewording with
+git diff HEAD^
+```
+
+Test if all specs pass on MRI latest release and 2.1:
+```bash
+chruby 2.3.0
+../mspec/bin/mspec .
+
+chruby 2.1.7
+../mspec/bin/mspec .
+
+# If you get failures, commit fixes on top until everything passes.
+```
+
+Merge to master and push:
+```bash
+git checkout master
+git merge --ff-only jruby-rebased
+
+git push
+```
+
+Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds), and fix if there is any problem.
+
+
+# 2. Merging back to JRuby
+
 ```bash
 cd ../jruby
 git checkout master
