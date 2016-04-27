@@ -86,6 +86,7 @@ git pull
 SPECS_BRANCH=specs-`date +%F`
 git checkout -b $SPECS_BRANCH
 
+# This takes a while, be patient
 git filter-branch -f --subdirectory-filter spec/ruby
 
 # Assuming the rubyspec repo is in the parent dir
