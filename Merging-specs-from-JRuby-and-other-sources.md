@@ -72,10 +72,10 @@ Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds), and fix if there i
 
 # 2. Merging new specs from Rubinius
 
-Create a clone of jruby/jruby just for this purpose:
+Create a clone of rubinius/rubinius just for this purpose:
 ```bash
-git clone https://github.com/jruby/jruby.git jruby-spec
-cd jruby-spec
+git clone https://github.com/rubinius/rubinius.git rubinius-spec
+cd rubinius-spec
 ```
 
 Extract the commits and push them on a branch of the local rubyspec repo:
