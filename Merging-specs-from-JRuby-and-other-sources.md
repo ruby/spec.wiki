@@ -155,8 +155,8 @@ git subtree pull -P spec/ruby --squash https://github.com/ruby/rubyspec.git mast
 git checkout --theirs FILE
 git add FILE
 
-# Add "RubySpec" between "Merge" and "commit", so that it looks like:
-# Merge RubySpec commit 'sha...'
+# Add "ruby/spec" between "Merge" and "commit", so that it looks like:
+# Merge ruby/spec commit 'sha...'
 git push
 ```
 
