@@ -132,10 +132,10 @@ chruby 2.1.7
 # If you get failures, commit fixes on top until everything passes.
 ```
 
-Merge to master and push:
+Create a Pull Request and when the CI passes, push directly to master (to avoid the Merge commit):
 ```bash
 git checkout master
-git merge --ff-only jruby-rebased
+git merge --ff-only rbx-rebased
 
 git push
 ```
