@@ -145,11 +145,20 @@ Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds), and fix if there i
 
 # 3. Merging back to JRuby
 
+First update MSpec
 ```bash
 cd ../jruby
 git checkout master
 git pull
-git subtree pull -P spec/ruby --squash https://github.com/ruby/rubyspec.git master
+
+git subtree pull -P spec/mspec --squash https://github.com/ruby/mspec.git master 
+# Add "ruby/mspec" between "Merge" and "commit", so that it looks like:
+# Merge ruby/mspec commit 'sha...'
+```
+
+Then merge ruby/spec
+```bash
+git subtree pull -P spec/ruby --squash https://github.com/ruby/spec.git master
 
 # If there are conflicts, you might use
 git checkout --theirs FILE
