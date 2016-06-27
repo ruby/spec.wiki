@@ -177,7 +177,7 @@ diff -r spec/ruby ../rubyspec
 rm -fr spec/ruby
 git clone https://github.com/ruby/spec.git spec/ruby
 rm -rf spec/ruby/.git
-git commit -av
+git commit -am "Fully synchronize with ruby/spec"
 ```
 Add tags for new failing specs
 ```bash
