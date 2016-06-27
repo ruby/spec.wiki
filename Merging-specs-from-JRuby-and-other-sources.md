@@ -169,6 +169,16 @@ git add FILE
 git push
 ```
 
+Make sure they are fully synchronized:
+```bash
+diff -r spec/ruby ../rubyspec
+
+# If not:
+rm -fr spec/ruby
+git clone https://github.com/ruby/spec.git spec/ruby
+rm -rf spec/ruby/.git
+git commit -av
+```
 Add tags for new failing specs
 ```bash
 # JRuby
