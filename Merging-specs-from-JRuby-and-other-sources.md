@@ -174,7 +174,7 @@ Make sure they are fully synchronized:
 diff -r spec/ruby ../rubyspec
 
 # If not:
-rm -fr spec/ruby
+rm -rf spec/ruby
 git clone https://github.com/ruby/spec.git spec/ruby
 rm -rf spec/ruby/.git
 git commit -am "Fully synchronize with ruby/spec"
