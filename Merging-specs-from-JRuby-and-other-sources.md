@@ -104,7 +104,7 @@ git checkout -b rbx-rebased rbx
 
 # We need to find the last commit that was merged in ruby/spec
 # For that,
-cd ../rubinius-spec
+cd ../rubinius-rubyspec
 git log --oneline --decorate
 # Copy the commit message corresponding to the last specs branch
 cd ../rubyspec
