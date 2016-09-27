@@ -74,8 +74,8 @@ Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds) and [AppVeyor](http
 
 Create a clone of rubinius/rubinius just for this purpose:
 ```bash
-git clone https://github.com/rubinius/rubinius.git rubinius-spec
-cd rubinius-spec
+git clone https://github.com/rubinius/rubinius.git rubinius-rubyspec
+cd rubinius-rubyspec
 ```
 
 Extract the commits and push them on a branch of the local rubyspec repo:
