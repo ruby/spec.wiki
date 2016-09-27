@@ -7,8 +7,8 @@ Specs from Opal are directly merged in this repo, so there is nothing special to
 
 Create a clone of jruby/jruby just for this purpose:
 ```bash
-git clone https://github.com/jruby/jruby.git jruby-spec
-cd jruby-spec
+git clone https://github.com/jruby/jruby.git jruby-rubyspec 
+cd jruby-rubyspec 
 ```
 
 Extract the commits and push them on a branch of the local rubyspec repo:
