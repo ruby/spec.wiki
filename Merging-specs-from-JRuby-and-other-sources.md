@@ -72,6 +72,8 @@ Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds) and [AppVeyor](http
 
 # 2. Merging new specs from Rubinius
 
+Look if there are new specs at https://github.com/rubinius/rubinius/commits/master/spec/ruby
+
 Create a clone of rubinius/rubinius just for this purpose:
 ```bash
 git clone https://github.com/rubinius/rubinius.git rubinius-rubyspec
