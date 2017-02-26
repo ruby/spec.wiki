@@ -50,10 +50,10 @@ git diff HEAD^
 
 Test if all specs pass on MRI latest release and 2.1:
 ```bash
-chruby 2.3.0
+chruby 2.4.0
 ../mspec/bin/mspec .
 
-chruby 2.1.7
+chruby 2.1.9
 ../mspec/bin/mspec .
 
 # If you get failures, commit fixes on top until everything passes.
