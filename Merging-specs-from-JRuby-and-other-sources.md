@@ -35,7 +35,7 @@ git branch -D jruby-rebased
 git checkout -b jruby-rebased jruby
 
 # LAST_MERGE is the parent of the first new spec commit
-LAST_MERGE=`git log --grep='Merge.*commit' -n 1 --format=%H`       
+LAST_MERGE=`git log --grep='Merge.*commit' -n 1 --format=%H`
 echo $LAST_MERGE
 
 git rebase --onto master $LAST_MERGE
