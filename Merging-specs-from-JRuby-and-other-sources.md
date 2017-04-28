@@ -153,6 +153,9 @@ cd ../jruby
 git checkout master
 git pull
 
+# BUILD the project
+./mvnw
+
 git subtree pull -P spec/mspec --squash https://github.com/ruby/mspec.git master
 # Add "ruby/mspec" between "Merge" and "commit", so that it looks like:
 # Merge ruby/mspec commit 'sha...'
