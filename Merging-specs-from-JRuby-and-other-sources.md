@@ -190,7 +190,7 @@ Add tags for new failing specs
 bin/jruby spec/mspec/bin/mspec run -Gfails -Gcritical -Gslow :core
 bin/jruby spec/mspec/bin/mspec tag -Gfails -Gcritical -Gslow --add fails spec/ruby/SOME/SPEC_spec.rb
 
-# JRuby+Truffle
+# TruffleRuby
 tool/jt.rb test fast
-tool/jt.rb tag -Gfails spec/ruby/SOME/SPEC_spec.rb
+tool/jt.rb tag spec/ruby/SOME/SPEC_spec.rb
 ```
