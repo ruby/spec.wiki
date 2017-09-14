@@ -5,6 +5,9 @@ Specs from Opal are directly merged in this repo, so there is nothing special to
 
 # 1. Merging new specs from JRuby, TruffleRuby and MRI
 
+A tool is now available in MSpec that entirely automates this section:
+https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb
+
 Create a clone of jruby/jruby just for this purpose:
 ```bash
 git clone https://github.com/jruby/jruby.git jruby-rubyspec 
