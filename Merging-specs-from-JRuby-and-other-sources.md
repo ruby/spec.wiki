@@ -145,7 +145,7 @@ git push
 Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds) and [AppVeyor](https://ci.appveyor.com/project/eregon/spec-x948i/history), and fix if there is any error or failure.
 
 
-# 3. Merging back to JRuby
+# 3. Merging back to JRuby and TruffleRuby
 
 First update MSpec
 ```bash
