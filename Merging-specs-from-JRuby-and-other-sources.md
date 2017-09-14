@@ -187,7 +187,7 @@ git commit -am "Fully synchronize with ruby/spec"
 Add tags for new failing specs
 ```bash
 # JRuby
-bin/jruby spec/mspec/bin/mspec run -Gfails -Gcritical -Gslow :core
+bin/jruby spec/mspec/bin/mspec run -Gfails -Gcritical -Gslow :language
 bin/jruby spec/mspec/bin/mspec tag -Gfails -Gcritical -Gslow --add fails spec/ruby/SOME/SPEC_spec.rb
 
 # TruffleRuby
