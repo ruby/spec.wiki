@@ -3,7 +3,7 @@ Once per month, specs from all sources are merged together in this repo.
 The procedure is the following.
 Specs from Opal are directly merged in this repo, so there is nothing special to do.
 
-# 1. Merging new specs from JRuby or TruffleRuby
+# 1. Merging new specs from JRuby, TruffleRuby and MRI
 
 Create a clone of jruby/jruby just for this purpose:
 ```bash
