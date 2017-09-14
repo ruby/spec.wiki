@@ -198,8 +198,5 @@ tool/jt.rb tag spec/ruby/SOME/SPEC_spec.rb
 # 4. Update in MRI:
 
 ```bash
-rm -rf spec/rubyspec spec/mspec
-git clone --depth 1 https://github.com/ruby/spec.git spec/rubyspec
-git clone --depth 1 https://github.com/ruby/mspec.git spec/mspec   
-rm -rf spec/rubyspec/.git spec/mspec/.git
+./tool/pull-latest-mspec-spec
 ```
