@@ -159,34 +159,9 @@ git pull
 # BUILD the project
 ./mvnw
 
-git subtree pull -P spec/mspec --squash https://github.com/ruby/mspec.git master
-# Add "ruby/mspec" between "Merge" and "commit", so that it looks like:
-# Merge ruby/mspec commit 'sha...'
+spec/mspec/tool/pull-latest-mspec-spec
 ```
 
-Then merge ruby/spec
-```bash
-git subtree pull -P spec/ruby --squash https://github.com/ruby/spec.git master
-
-# If there are conflicts, you might use
-git checkout --theirs FILE
-git add FILE
-
-# Add "ruby/spec" between "Merge" and "commit", so that it looks like:
-# Merge ruby/spec commit 'sha...'
-git push
-```
-
-Make sure they are fully synchronized:
-```bash
-diff -r spec/ruby ../rubyspec
-
-# If not:
-rm -rf spec/ruby
-git clone https://github.com/ruby/spec.git spec/ruby
-rm -rf spec/ruby/.git
-git commit -am "Fully synchronize with ruby/spec"
-```
 Add tags for new failing specs
 ```bash
 # JRuby
@@ -201,5 +176,5 @@ tool/jt.rb tag spec/ruby/SOME/SPEC_spec.rb
 # 4. Update in MRI:
 
 ```bash
-./tool/pull-latest-mspec-spec
+spec/mspec/tool/pull-latest-mspec-spec
 ```
