@@ -1,6 +1,6 @@
 Once per month, specs from all sources are merged together in this repo.
 
-## New
+# New
 
 This tool in MSpec automates most of the work:
 https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb
@@ -17,7 +17,7 @@ https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb
 10. `cd .../jruby`, `git checkout -b update-specs`, `spec/mspec/tool/pull-latest-mspec-spec`, make PR (Milestone: Non-Release), check CI, tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb`
 11. `cd .../truffleruby`, `git checkout -b bd/update-specs-YYYYMMDD`, `spec/mspec/tool/pull-latest-mspec-spec`, `jt --build test fast`, commit slow tags (message: `Add slow tags`), tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb` (message: `Add tags for new failing specs`), make a PR.
 
-## Old
+# Old
 
 The procedure is the following.
 Specs from Opal are directly merged in this repo, so there is nothing special to do.
