@@ -14,6 +14,8 @@ https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb
 7. `cd rubyspec`, `git push`
 8. [Check CI](https://github.com/ruby/spec/commits/master) and fix it until green
 9. `cd .../ruby`, `spec/mspec/tool/pull-latest-mspec-spec`, `make test-spec MSPECOPT="-j"`, `make test-bundled-gems-spec`
+10. `cd .../jruby`, `git checkout -b update-specs`, `spec/mspec/tool/pull-latest-mspec-spec`, make PR (Milestone: Non-Release), check CI, tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb`
+11. `cd .../truffleruby`, `git checkout -b bd/update-specs-YYYYMMDD`, `spec/mspec/tool/pull-latest-mspec-spec`, `jt --build test fast`, commit slow tags, tag any failures, make a PR.
 
 ## Old
 
