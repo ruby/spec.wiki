@@ -22,7 +22,7 @@ https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb
 The procedure is the following.
 Specs from Opal are directly merged in this repo, so there is nothing special to do.
 
-# 1. Merging new specs from JRuby, TruffleRuby and MRI
+## 1. Merging new specs from JRuby, TruffleRuby and MRI
 
 A tool is now available in MSpec that entirely automates this section:
 https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb
@@ -92,7 +92,7 @@ git push
 Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds) and [AppVeyor](https://ci.appveyor.com/project/eregon/spec-x948i/history), and fix if there is any error or failure.
 
 
-# 2. Merging new specs from Rubinius
+## 2. Merging new specs from Rubinius
 
 Look if there are new specs at https://github.com/rubinius/rubinius/commits/master/spec/ruby
 
@@ -167,7 +167,7 @@ git push
 Wait for [Travis-CI](https://travis-ci.org/ruby/spec/builds) and [AppVeyor](https://ci.appveyor.com/project/eregon/spec-x948i/history), and fix if there is any error or failure.
 
 
-# 3. Merging back to JRuby and TruffleRuby
+## 3. Merging back to JRuby and TruffleRuby
 
 First update MSpec
 ```bash
@@ -192,7 +192,7 @@ tool/jt.rb test fast
 tool/jt.rb tag spec/ruby/SOME/SPEC_spec.rb
 ```
 
-# 4. Update in MRI:
+## 4. Update in MRI:
 
 ```bash
 spec/mspec/tool/pull-latest-mspec-spec
