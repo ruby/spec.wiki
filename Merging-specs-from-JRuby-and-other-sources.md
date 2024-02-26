@@ -5,7 +5,7 @@ Once per month, specs from all sources are merged together in this repo.
 This tool in MSpec automates most of the work:
 https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb
 
-1. Check if there are any changes under `spec/mspec` in truffleruby, jruby, ruby
+1. Check if there are any changes under `spec/mspec` in truffleruby, jruby, ruby (and `git checkout master && git pull` in each)
 2. If so, `cd mspec/tool/sync`, `ruby sync-rubyspec.rb --mspec mri|jruby|truffleruby`
 3. Build latest CRuby with: `cd .../ruby`, `time make -j8 install-nodoc`
 4. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri`
@@ -13,7 +13,7 @@ https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb
 6. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby`
 7. `cd rubyspec`, `git push`
 8. [Check CI](https://github.com/ruby/spec/commits/master) and fix it until green
-9. 
+9. `cd .../ruby`, `spec/mspec/tool/pull-latest-mspec-spec`, `make test-spec MSPECOPT="-j"`, `make test-bundled-gems-spec`
 
 ## Old
 
