@@ -2,20 +2,119 @@ Once per month, specs from all sources are merged together in this repo.
 
 # New
 
-This tool in MSpec automates most of the work:
-https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb
+Synchronising specs between the ruby/spec repository and Ruby/JRuby/TruffleRuby should be performed in the following order:
+- upstreaming changes to `ruby/spec`
+- downstreaming changes from `ruby/spec`
 
-1. Check if there are any changes under `spec/mspec` in truffleruby, jruby, ruby (and `git checkout master && git pull` in each)
-2. If so, `cd mspec/tool/sync`, `ruby sync-rubyspec.rb --mspec mri|jruby|truffleruby`
-3. Build latest CRuby with: `cd .../ruby`, `time make -j8 install-nodoc`
-4. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri`
-5. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb jruby`
-6. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby`
-7. `cd rubyspec`, `git push`
-8. [Check CI](https://github.com/ruby/spec/commits/master) and fix it until green
-9. `cd .../ruby`, `spec/mspec/tool/pull-latest-mspec-spec`, `make test-spec MSPECOPT="-j"`, `make test-bundled-gems-spec`
-10. `cd .../jruby`, `git checkout -b update-specs`, `spec/mspec/tool/pull-latest-mspec-spec`, make PR (Milestone: Non-Release), check CI, tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb`
-11. `cd .../truffleruby`, `git checkout -b bd/update-specs-YYYYMMDD`, `spec/mspec/tool/pull-latest-mspec-spec`, `jt --build test fast`, commit slow tags (message: `Add slow tags`), tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb` (message: `Add tags for new failing specs`), make a PR.
+Most of the work is already automated by the [sync-rubyspec.rb](https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb) script.
+
+
+## Prerequisites
+
+
+### Install `chruby`
+
+To check locally that new specs pass on all supported Ruby versions specs will be run on the lowest and the highest supported Ruby versions. To switch between Ruby versions a `chruby` command is used. Use https://github.com/postmodern/chruby to install it.
+
+If ZSH is used locally then `chruby` should be installed not only in `~/.zshrc` but also in `~/.zshenv` to be available in non-interactive sessions (when the script runs the `chruby` command).
+
+
+### Install Ruby versions to run specs
+
+Get the lowest and the highest supported (by `ruby/spec`) Ruby versions from the [README.md](https://github.com/ruby/spec/blob/master/README.md) or [CI config](https://github.com/ruby/spec/blob/master/.github/workflows/ci.yml). Use `ruby-install` command to install them to the `~/.rubies` directory (https://github.com/postmodern/ruby-install). The specs also will be run on the current Ruby head.
+
+
+### Layout
+
+It's expected by the script that MSpec and `ruby/spec` working directories are siblings:
+
+```
+mspec
+rubyspec
+```
+
+The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script into the `mspec/tool/sync` directory.
+
+
+## Upstream MSpec changes in MRI, JRuby and TruffleRuby
+
+1. Check if there are any changes under `spec/mspec` in TruffleRuby, JRuby, Ruby (and `git checkout master && git pull` in each)
+2. If so, `cd mspec/tool/sync`, `ruby sync-rubyspec.rb --mspec <name>`:
+    - `ruby sync-rubyspec.rb --mspec mri`
+    - `ruby sync-rubyspec.rb --mspec jruby`
+    - `ruby sync-rubyspec.rb --mspec truffleruby`
+
+
+## Upstream `ruby/spec` changes in MRI, JRuby and TruffleRuby
+
+1. Build Ruby head
+2. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri` 
+3. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb jruby`
+4. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby`
+5. `cd rubyspec`, `git push`
+6. [Check ruby/spec CI](https://github.com/ruby/spec/commits/master) and fix it until gets green
+
+Use `TEST_MASTER=false ...` to skip testing against Ruby head.
+
+
+### How to build Ruby head
+
+The main instruction is located [here](https://docs.ruby-lang.org/en/master/contributing/building_ruby_md.html). But in short the following commands should be executed locally in the Ruby working directory after cloning Ruby Git repository:
+
+```
+$ ./autogen.sh
+$ mkdir ~/.rubies
+$ ./configure --prefix="${HOME}/.rubies/ruby-master" --disable-install-doc
+$ make install
+```
+
+Ruby dev build will be available as `ruby-master` with `chruby` command.
+
+
+## Downstream ruby/spec to MRI, JRuby and TruffleRuby
+
+The Ruby, JRuby and TruffleRuby Git repositories should be cloned (or reuse ones in `mspec/tool/sync`)
+
+On macOS `pbpaste` could be used instead of `xsel` command.
+
+
+### Ruby
+
+```
+$ cd ruby
+$ spec/mspec/tool/pull-latest-mspec-spec
+$ make test-spec MSPECOPT="-j"
+$ make test-bundled-gems-spec
+```
+
+### JRuby
+
+1. Run the following commands:
+```
+$ cd jruby
+$ git checkout -b update-specs
+spec/mspec/tool/pull-latest-mspec-spec
+```
+
+2. Make a PR (Milestone: Non-Release)
+3. Check CI, tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb`
+
+
+### TruffleRuby
+
+1. Run the commands:
+
+```
+cd truffleruby
+git checkout -b bd/update-specs-YYYYMMDD
+spec/mspec/tool/pull-latest-mspec-spec
+jt --build test fast
+```
+
+2. Commit slow tags (message: `Add slow tags`)
+3. Tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb` (message: `Add tags for new failing specs`)
+4. Make a PR
+
 
 # Old
 
