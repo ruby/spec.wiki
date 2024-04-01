@@ -3,8 +3,8 @@ Once per month, specs from all sources are merged together in this repo.
 # New
 
 Synchronising specs between the ruby/spec repository and Ruby/JRuby/TruffleRuby should be performed in the following order:
-- upstreaming changes to `ruby/spec`
-- downstreaming changes from `ruby/spec`
+- pushing changes made in Ruby implementations to `ruby/spec` (upstreaming)
+- pulling ruby/spec changes back from `ruby/spec` to Ruby implementations (downstreaming)
 
 Most of the work is already automated by the [sync-rubyspec.rb](https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb) script.
 
