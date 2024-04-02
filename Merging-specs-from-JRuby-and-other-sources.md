@@ -60,10 +60,10 @@ Use `TEST_MASTER=false ...` to skip testing against Ruby head.
 The main instruction is located [here](https://docs.ruby-lang.org/en/master/contributing/building_ruby_md.html). But in short the following commands should be executed locally in the Ruby working directory after cloning Ruby Git repository:
 
 ```
-$ ./autogen.sh
-$ mkdir ~/.rubies
-$ ./configure --prefix="${HOME}/.rubies/ruby-master" --disable-install-doc
-$ make install
+./autogen.sh
+mkdir ~/.rubies
+./configure --prefix="${HOME}/.rubies/ruby-master" --disable-install-doc
+make install
 ```
 
 Ruby dev build will be available as `ruby-master` with `chruby` command.
@@ -80,23 +80,24 @@ On macOS `pbpaste` could be used instead of `xsel` command.
 ### Ruby
 
 ```
-$ cd ruby
-$ spec/mspec/tool/pull-latest-mspec-spec
-$ make test-spec MSPECOPT="-j"
-$ make test-bundled-gems-spec
+cd ruby
+spec/mspec/tool/pull-latest-mspec-spec
+make test-spec MSPECOPT="-j"
+make test-bundled-gems-spec
 ```
 
 ### JRuby
 
 1. Run the following commands:
+
 ```
-$ cd jruby
-$ git checkout -b update-specs
+cd jruby
+git checkout -b update-specs
 spec/mspec/tool/pull-latest-mspec-spec
 ```
 
 2. Make a PR (Milestone: Non-Release)
-3. Check CI, tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb`
+3. [Check CI](https://github.com/jruby/jruby/commits/master), tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb`
 
 
 ### TruffleRuby
