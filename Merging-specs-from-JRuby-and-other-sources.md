@@ -37,7 +37,8 @@ The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script in
 ## Upstream MSpec changes in MRI, JRuby and TruffleRuby
 
 1. Check if there are any changes under `spec/mspec` in TruffleRuby, JRuby, Ruby (and `git checkout master && git pull` in each)
-2. If so, `cd mspec/tool/sync`, `ruby sync-rubyspec.rb --mspec <name>`:
+2. If so:
+    - `cd mspec/tool/sync`
     - `ruby sync-rubyspec.rb --mspec mri`
     - `ruby sync-rubyspec.rb --mspec jruby`
     - `ruby sync-rubyspec.rb --mspec truffleruby`
