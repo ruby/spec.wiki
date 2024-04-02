@@ -19,7 +19,7 @@ If ZSH is used locally then `chruby` should be installed not only in `~/.zshrc` 
 
 ### Install Ruby versions to run specs
 
-Get the lowest and the highest supported (by `ruby/spec`) Ruby versions from the [README.md](https://github.com/ruby/spec/blob/master/README.md) or [CI config](https://github.com/ruby/spec/blob/master/.github/workflows/ci.yml). Use `ruby-install` command to install them to the `~/.rubies` directory (https://github.com/postmodern/ruby-install). The specs also will be run on the current Ruby head.
+Get the lowest and the highest supported (by `ruby/spec`) Ruby versions from the [CI config](https://github.com/ruby/spec/blob/master/.github/workflows/ci.yml). Use [`ruby-install`](https://github.com/postmodern/ruby-install) or [`ruby-build`](https://github.com/rbenv/ruby-build) to install them to the `~/.rubies` directory . The specs also will be run on the current Ruby head.
 
 
 ### Layout
