@@ -68,6 +68,7 @@ $ make install
 
 Ruby dev build will be available as `ruby-master` with `chruby` command.
 
+It is also possible to use ruby-build to install `ruby-dev` instead.
 
 ## Downstream ruby/spec to MRI, JRuby and TruffleRuby
 
