@@ -1,5 +1,7 @@
 # Old
 
+This is the old historic way, see https://github.com/ruby/spec/wiki/Merging-specs-from-JRuby-and-other-sources instead.
+
 The procedure is the following.
 Specs from Opal are directly merged in this repo, so there is nothing special to do.
 
