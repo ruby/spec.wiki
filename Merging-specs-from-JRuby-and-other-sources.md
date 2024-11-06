@@ -68,7 +68,7 @@ The main instruction is located [here](https://docs.ruby-lang.org/en/master/cont
 ./autogen.sh
 mkdir ~/.rubies
 ./configure --prefix="${HOME}/.rubies/ruby-master" --disable-install-doc
-make install
+make -j8 install-nodoc
 ```
 
 Ruby dev build will be available as `ruby-master` with `chruby` command.
