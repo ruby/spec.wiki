@@ -8,6 +8,9 @@ Synchronizing specs between the ruby/spec repository and Ruby/JRuby/TruffleRuby 
 2. Downstreaming changes from `ruby/mspec` and `ruby/spec` back to Ruby implementations:
    1. Push `ruby/mspec` & `ruby/spec` changes to implementations
 
+The whole sync'ing should happen in the same day, and creating the PRs to the Ruby implementations too.
+For CRuby the PR/push should be merged on the same day (because CRuby does not have merge commits), for JRuby/TruffleRuby they need to be created on the same day but can be merged later with a merge commit without issues.
+
 Most of the work is already automated by the [sync-rubyspec.rb](https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb) script.
 
 
