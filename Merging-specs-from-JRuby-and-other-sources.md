@@ -84,12 +84,16 @@ On macOS `pbpaste` could be used instead of `xsel` command.
 
 ### Ruby
 
+1. Run the following commands:
+
 ```
 cd ruby
 spec/mspec/tool/pull-latest-mspec-spec
 make test-spec MSPECOPT="-j"
 make test-bundled-gems-spec
 ```
+
+2. Make a PR or push directly to `master`
 
 ### JRuby
 
