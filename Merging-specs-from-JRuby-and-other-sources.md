@@ -23,7 +23,7 @@ Most of the work is already automated by the [sync-rubyspec.rb](https://github.c
 
 ### Install `chruby`
 
-To check locally that new specs pass on all supported Ruby versions specs will be run on the lowest and the highest supported Ruby versions. To switch between Ruby versions a `chruby` command is used. Use https://github.com/postmodern/chruby to install it.
+To check locally that new specs pass on all supported Ruby versions, specs will be run on the lowest and the highest supported Ruby versions. To switch between Ruby versions a `chruby` command is used. Use https://github.com/postmodern/chruby to install it.
 
 If ZSH is used locally then `chruby` should be installed not only in `~/.zshrc` but also in `~/.zshenv` to be available in non-interactive sessions (when the script runs the `chruby` command).
 
