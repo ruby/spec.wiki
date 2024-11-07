@@ -137,4 +137,4 @@ jt --build test fast
 ### Importing specs pushed concurrently
 
 When downstreaming ruby/spec to Ruby implementations, we override any changes in `spec/ruby` and `spec/mspec`.
-So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec semi-manually, by using `ONLY_FILTER=true ruby sync-rubyspec.rb mri|jruby|truffleruby` and cherry-picking commits from the corresponding branch to the main branch.
+So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec semi-manually, by using `ONLY_FILTER=true ruby sync-rubyspec.rb mri|jruby|truffleruby` and cherry-picking commits from the corresponding branch to the master branch.
