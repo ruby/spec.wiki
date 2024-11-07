@@ -12,8 +12,8 @@ Synchronizing specs between the ruby/spec repository and CRuby/JRuby/TruffleRuby
 The whole sync'ing should be done as quickly as possible (at most in the same day), and creating the PRs to the Ruby implementations too.
 For CRuby the PR/push should be merged as quickly as possible (because CRuby does not have merge commits), for JRuby/TruffleRuby they need to be created as quickly as possible but can be merged later with a merge commit without issues.
 
-The reason for this timing is we simply `rm -rf spec/ruby && git clone ruby/spec` in each Ruby implementation, overriding any changes.
-So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec semi-manually, by using `ONLY_FILTER=true ruby sync-rubyspec.rb mri|jruby|truffleruby` and cherry-picking commits from the corresponding branch to the main branch.
+The reason for this timing is we essentially `rm -rf spec/ruby && git clone ruby/spec` in each Ruby implementation, overriding any changes.
+So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec semi-manually, see `Importing specs pushed concurrently`.
 
 Therefore when sync'ing specs you should try as much as possible to handle everything yourself, that means fixing the ruby/spec CI (including RuboCop), addressing transient specs, etc.
 
@@ -89,7 +89,8 @@ On macOS `pbpaste` could be used instead of `xsel` command.
 
 ### Ruby
 
-1. Run the following commands:
+1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby`. If there are, see the `Importing specs pushed concurrently` section.
+2. Run the following commands:
 
 ```
 cd ruby
@@ -98,11 +99,12 @@ make test-spec MSPECOPT="-j"
 make test-bundled-gems-spec
 ```
 
-2. Push directly to `master` or make a PR (if so, make sure to merge it ASAP)
+3. Push directly to `master` or make a PR (if so, make sure to merge it ASAP)
 
 ### JRuby
 
-1. Run the following commands:
+1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby`. If there are, see the `Importing specs pushed concurrently` section.
+2. Run the following commands:
 
 ```
 cd jruby
@@ -110,13 +112,14 @@ git checkout -b update-specs
 spec/mspec/tool/pull-latest-mspec-spec
 ```
 
-2. Make a PR (Milestone: Non-Release)
-3. [Check CI](https://github.com/jruby/jruby/commits/master), tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb`
+3. Make a PR (Milestone: Non-Release)
+4. [Check CI](https://github.com/jruby/jruby/commits/master), tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb`
 
 
 ### TruffleRuby
 
-1. Run the commands:
+1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby`. If there are, see the `Importing specs pushed concurrently` section.
+2. Run the commands:
 
 ```
 cd truffleruby
@@ -125,6 +128,11 @@ spec/mspec/tool/pull-latest-mspec-spec
 jt --build test fast
 ```
 
-2. Commit slow tags (message: `Add slow tags`)
-3. Tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb` (message: `Add tags for new failing specs`)
-4. Make a PR
+3. Commit slow tags (message: `Add slow tags`)
+4. Tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb` (message: `Add tags for new failing specs`)
+5. Make a PR
+
+### Importing specs pushed concurrently
+
+When downstreaming ruby/spec to Ruby implementations, we override any changes in `spec/ruby` and `spec/mspec`.
+So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec semi-manually, by using `ONLY_FILTER=true ruby sync-rubyspec.rb mri|jruby|truffleruby` and cherry-picking commits from the corresponding branch to the main branch.
