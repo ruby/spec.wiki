@@ -49,8 +49,10 @@ The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script in
 
 ## Upstream MSpec changes in MRI, JRuby and TruffleRuby
 
+Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version.
+
 1. Check if there are any changes under `spec/mspec` in TruffleRuby, JRuby, Ruby (and `git checkout master && git pull` in each)
-2. If so, do the following. Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version.
+2. If so:
     - `cd mspec/tool/sync`
     - `ruby sync-rubyspec.rb --mspec mri` (until it succeeds)
     - `ruby sync-rubyspec.rb --mspec jruby` (until it succeeds)
@@ -60,13 +62,14 @@ The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script in
 
 ## Upstream `ruby/spec` changes in MRI, JRuby and TruffleRuby
 
+Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version.
+
 1. Build Ruby head
-2. Do the following. Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version.
-3. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri` (until it succeeds)
-4. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb jruby` (until it succeeds)
-5. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby` (until it succeeds)
-6. `cd rubyspec`, `git push` (or make a PR, and use `Rebase and merge`)
-7. [Check ruby/spec CI](https://github.com/ruby/spec/commits/master) and fix it until gets green
+2. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri` (until it succeeds)
+3. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb jruby` (until it succeeds)
+4. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby` (until it succeeds)
+5. `cd rubyspec`, `git push` (or make a PR, and use `Rebase and merge`)
+6. [Check ruby/spec CI](https://github.com/ruby/spec/commits/master) and fix it until gets green
 
 
 ### How to build Ruby head
