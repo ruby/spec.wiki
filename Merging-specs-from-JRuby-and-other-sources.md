@@ -103,7 +103,7 @@ make test-bundled-gems-spec
 
 ### JRuby
 
-1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby; git log -p spec/mspec`. If there are, see the [Importing specs pushed concurrently](#importing-specs-pushed-concurrently) section.
+1. Do *not* `git pull`, stay on `master` as when you [started the sync and checked for mspec changes](#upstream-mspec-changes-in-mri-jruby-and-truffleruby). That way if new specs are pushed concurrently they will not be lost and just picked up by the next sync.
 2. Run the following commands:
 
 ```
@@ -114,11 +114,12 @@ spec/mspec/tool/pull-latest-mspec-spec
 
 3. Make a PR (Milestone: Non-Release)
 4. [Check CI](https://github.com/jruby/jruby/commits/master), tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb`
+5. The PR must be merged with a Merge Commit (to avoid losing specs pushed concurrently).
 
 
 ### TruffleRuby
 
-1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby; git log -p spec/mspec`. If there are, see the [Importing specs pushed concurrently](#importing-specs-pushed-concurrently) section.
+1. Do *not* `git pull`, stay on `master` as when you [started the sync and checked for mspec changes](#upstream-mspec-changes-in-mri-jruby-and-truffleruby). That way if new specs are pushed concurrently they will not be lost and just picked up by the next sync.
 2. Run the commands:
 
 ```
@@ -131,6 +132,7 @@ jt --build test fast
 3. Commit slow tags (message: `Add slow tags`)
 4. Tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb` (message: `Add tags for new failing specs`)
 5. Make a PR
+6. The PR must be merged with a Merge Commit (to avoid losing specs pushed concurrently).
 
 ### Importing specs pushed concurrently
 
