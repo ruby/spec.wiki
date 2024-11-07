@@ -1,6 +1,7 @@
-Once per month, specs from all sources are merged together in this repo.
+Once per month, specs from all sources are merged together in this repo and then back to the 3 Ruby implementations, by a ruby/spec maintainer.
+This is not trivial so if you never did it before you should coordinate with someone who did.
 
-Synchronizing specs between the ruby/spec repository and Ruby/JRuby/TruffleRuby should be performed in the following order:
+Synchronizing specs between the ruby/spec repository and CRuby/JRuby/TruffleRuby should be performed in the following order:
 
 1. Upstreaming changes from Ruby implementations:
    1. Pull changes made to mspec and push them to `ruby/mspec`
@@ -8,14 +9,17 @@ Synchronizing specs between the ruby/spec repository and Ruby/JRuby/TruffleRuby 
 2. Downstreaming changes from `ruby/mspec` and `ruby/spec` back to Ruby implementations:
    1. Push `ruby/mspec` & `ruby/spec` changes to implementations
 
-The whole sync'ing should happen in the same day, and creating the PRs to the Ruby implementations too.
-For CRuby the PR/push should be merged on the same day (because CRuby does not have merge commits), for JRuby/TruffleRuby they need to be created on the same day but can be merged later with a merge commit without issues.
+The whole sync'ing should be done as quickly as possible (at most in the same day), and creating the PRs to the Ruby implementations too.
+For CRuby the PR/push should be merged as quickly as possible (because CRuby does not have merge commits), for JRuby/TruffleRuby they need to be created as quickly as possible but can be merged later with a merge commit without issues.
+
+The reason for this timing is we simply `rm -rf spec/ruby && git clone ruby/spec` in each Ruby implementation, overriding any changes.
+So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec manually.
+
+Therefore when sync'ing specs you should try as much as possible to handle everything yourself, that means fixing the ruby/spec CI (including RuboCop), addressing transient specs, etc.
 
 Most of the work is already automated by the [sync-rubyspec.rb](https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb) script.
 
-
 ## Prerequisites
-
 
 ### Install `chruby`
 
@@ -96,7 +100,7 @@ make test-spec MSPECOPT="-j"
 make test-bundled-gems-spec
 ```
 
-2. Make a PR or push directly to `master`
+2. Push directly to `master` or make a PR (if so, make sure to merge it ASAP)
 
 ### JRuby
 
