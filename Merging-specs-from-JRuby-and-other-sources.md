@@ -52,9 +52,9 @@ The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script in
 1. Check if there are any changes under `spec/mspec` in TruffleRuby, JRuby, Ruby (and `git checkout master && git pull` in each)
 2. If so, do the following. Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version.
     - `cd mspec/tool/sync`
-    - `ruby sync-rubyspec.rb --mspec mri`
-    - `ruby sync-rubyspec.rb --mspec jruby`
-    - `ruby sync-rubyspec.rb --mspec truffleruby`
+    - `ruby sync-rubyspec.rb --mspec mri` (until it succeeds)
+    - `ruby sync-rubyspec.rb --mspec jruby` (until it succeeds)
+    - `ruby sync-rubyspec.rb --mspec truffleruby` (until it succeeds)
 3. `cd mspec`, `git push` (or make a PR, and use `Rebase and merge`)
 4. [Check ruby/mspec CI](https://github.com/ruby/mspec/commits/master) and fix it until gets green
 
@@ -62,9 +62,9 @@ The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script in
 
 1. Build Ruby head
 2. Do the following. Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version.
-3. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri` 
-4. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb jruby`
-5. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby`
+3. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri` (until it succeeds)
+4. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb jruby` (until it succeeds)
+5. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby` (until it succeeds)
 6. `cd rubyspec`, `git push` (or make a PR, and use `Rebase and merge`)
 7. [Check ruby/spec CI](https://github.com/ruby/spec/commits/master) and fix it until gets green
 
