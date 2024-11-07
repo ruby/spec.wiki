@@ -13,7 +13,7 @@ The whole sync'ing should be done as quickly as possible (at most in the same da
 For CRuby the PR/push should be merged as quickly as possible (because CRuby does not have merge commits), for JRuby/TruffleRuby they need to be created as quickly as possible but can be merged later with a merge commit without issues.
 
 The reason for this timing is we essentially `rm -rf spec/ruby && git clone ruby/spec` in each Ruby implementation, overriding any changes.
-So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec semi-manually, see `Importing specs pushed concurrently`.
+So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec semi-manually, see [Importing specs pushed concurrently](#importing-specs-pushed-concurrently).
 
 Therefore when sync'ing specs you should try as much as possible to handle everything yourself, that means fixing the ruby/spec CI (including RuboCop), addressing transient specs, etc.
 
@@ -89,7 +89,7 @@ On macOS `pbpaste` could be used instead of `xsel` command.
 
 ### Ruby
 
-1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby`. If there are, see the `Importing specs pushed concurrently` section.
+1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby; git log -p spec/mspec`. If there are, see the [Importing specs pushed concurrently](#importing-specs-pushed-concurrently) section.
 2. Run the following commands:
 
 ```
@@ -103,7 +103,7 @@ make test-bundled-gems-spec
 
 ### JRuby
 
-1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby`. If there are, see the `Importing specs pushed concurrently` section.
+1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby; git log -p spec/mspec`. If there are, see the [Importing specs pushed concurrently](#importing-specs-pushed-concurrently) section.
 2. Run the following commands:
 
 ```
@@ -118,7 +118,7 @@ spec/mspec/tool/pull-latest-mspec-spec
 
 ### TruffleRuby
 
-1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby`. If there are, see the `Importing specs pushed concurrently` section.
+1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby; git log -p spec/mspec`. If there are, see the [Importing specs pushed concurrently](#importing-specs-pushed-concurrently) section.
 2. Run the commands:
 
 ```
