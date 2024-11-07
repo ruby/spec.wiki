@@ -55,7 +55,8 @@ The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script in
     - `ruby sync-rubyspec.rb --mspec mri`
     - `ruby sync-rubyspec.rb --mspec jruby`
     - `ruby sync-rubyspec.rb --mspec truffleruby`
-
+3. `cd mspec`, `git push` (or make a PR, and use `Rebase and merge`)
+4. [Check ruby/mspec CI](https://github.com/ruby/mspec/commits/master) and fix it until gets green
 
 ## Upstream `ruby/spec` changes in MRI, JRuby and TruffleRuby
 
@@ -63,7 +64,7 @@ The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script in
 2. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri` 
 3. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb jruby`
 4. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby`
-5. `cd rubyspec`, `git push`
+5. `cd rubyspec`, `git push` (or make a PR, and use `Rebase and merge`)
 6. [Check ruby/spec CI](https://github.com/ruby/spec/commits/master) and fix it until gets green
 
 Use `TEST_MASTER=false ...` to skip testing against Ruby head.
