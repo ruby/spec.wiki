@@ -89,7 +89,7 @@ On macOS `pbpaste` could be used instead of `xsel` command.
 
 ### Ruby
 
-1. Check if there are any new specs pushed concurrently with `git pull; git log -p spec/ruby; git log -p spec/mspec`. If there are, see the [Importing specs pushed concurrently](#importing-specs-pushed-concurrently) section.
+1. Check if there are any new mspec or ruby/spec changes pushed concurrently with `git pull; git log -p spec/ruby; git log -p spec/mspec`, by comparing to the commit you just imported in ruby/mspec and ruby/spec. If there are new mspec or ruby/spec changes, see the [Importing specs pushed concurrently](#importing-specs-pushed-concurrently) section.
 2. Run the following commands:
 
 ```
