@@ -1,7 +1,9 @@
+## Introduction
+
 Once per month, specs from all sources are merged together in this repo and then back to the 3 Ruby implementations, by a ruby/spec maintainer.
 This is not trivial so if you never did it before you should coordinate with someone who did.
 
-Synchronizing specs between the ruby/spec repository and CRuby/JRuby/TruffleRuby should be performed in the following order:
+Synchronizing specs between the ruby/spec repository and CRuby/JRuby/TruffleRuby consists of 3 steps. This is only the summary, follow every step on this page from top to bottom.
 
 1. Upstreaming changes from Ruby implementations:
    1. Pull changes made to mspec and push them to `ruby/mspec`
