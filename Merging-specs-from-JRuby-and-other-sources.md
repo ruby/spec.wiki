@@ -13,7 +13,7 @@ The whole sync'ing should be done as quickly as possible (at most in the same da
 For CRuby the PR/push should be merged as quickly as possible (because CRuby does not have merge commits), for JRuby/TruffleRuby they need to be created as quickly as possible but can be merged later with a merge commit without issues.
 
 The reason for this timing is we simply `rm -rf spec/ruby && git clone ruby/spec` in each Ruby implementation, overriding any changes.
-So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec manually.
+So if there are any specs committed in these repo between sync'ing to ruby/spec and back, they need to be imported to ruby/spec semi-manually, by using `ONLY_FILTER=true ruby sync-rubyspec.rb mri|jruby|truffleruby` and cherry-picking commits from the corresponding branch to the main branch.
 
 Therefore when sync'ing specs you should try as much as possible to handle everything yourself, that means fixing the ruby/spec CI (including RuboCop), addressing transient specs, etc.
 
