@@ -36,44 +36,9 @@ To check locally that new specs pass on all supported Ruby versions, specs will 
 Get the lowest and the highest supported (by `ruby/spec`) Ruby versions from the [CI config](https://github.com/ruby/spec/blob/master/.github/workflows/ci.yml). Use [`ruby-install`](https://github.com/postmodern/ruby-install) or [`ruby-build`](https://github.com/rbenv/ruby-build) to install them to the `~/.rubies` directory . The specs also will be run on the current Ruby head.
 
 
-### Layout
+### Build Ruby head
 
-It's expected by the script that MSpec and `ruby/spec` working directories are siblings:
-
-```
-mspec
-rubyspec
-```
-
-The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script into the `mspec/tool/sync` directory.
-
-
-## Upstream MSpec changes in MRI, JRuby and TruffleRuby
-
-Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version.
-
-1. Check if there are any changes under `spec/mspec` in TruffleRuby, JRuby, Ruby (and `git checkout master && git pull` in each)
-2. If so:
-    - `cd mspec/tool/sync`
-    - `ruby sync-rubyspec.rb --mspec mri` (until it succeeds)
-    - `ruby sync-rubyspec.rb --mspec jruby` (until it succeeds)
-    - `ruby sync-rubyspec.rb --mspec truffleruby` (until it succeeds)
-3. `cd mspec`, `git push` (or make a PR, and use `Rebase and merge`)
-4. [Check ruby/mspec CI](https://github.com/ruby/mspec/commits/master) and fix it until gets green
-
-## Upstream `ruby/spec` changes in MRI, JRuby and TruffleRuby
-
-Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version.
-
-1. Build Ruby head
-2. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri` (until it succeeds)
-3. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb jruby` (until it succeeds)
-4. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby` (until it succeeds)
-5. `cd rubyspec`, `git push` (or make a PR, and use `Rebase and merge`)
-6. [Check ruby/spec CI](https://github.com/ruby/spec/commits/master) and fix it until gets green
-
-
-### How to build Ruby head
+Ruby head is needed to ensure upstreamed new specs pass on it successfully.
 
 The main instruction is located [here](https://docs.ruby-lang.org/en/master/contributing/building_ruby_md.html). But in short the following commands should be executed locally in the Ruby working directory after cloning Ruby Git repository:
 
@@ -85,6 +50,64 @@ make -j8 install-nodoc
 ```
 
 Ruby dev build will be available as `ruby-master` with `chruby` command.
+
+> [!TIP]
+> For simplicity the `mspec/tool/sync/ruby` directory can be reused.
+
+
+### Layout
+
+The MSpec and `ruby/spec` Git repositories should be cloned and be located outside any Ruby implementation working directory.
+
+It's expected by the [sync-rubyspec.rb](https://github.com/ruby/mspec/blob/master/tool/sync/sync-rubyspec.rb) script that MSpec and `ruby/spec` working directories are siblings:
+
+```
+mspec
+rubyspec
+```
+
+The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script into the `mspec/tool/sync` directory:
+- `mspec/tool/sync/mri`
+- `mspec/tool/sync/jruby`
+- `mspec/tool/sync/truffleruby`
+
+
+## Upstream MSpec changes in MRI, JRuby and TruffleRuby
+
+
+1. Check if there are any changes under `spec/mspec` in TruffleRuby, JRuby, Ruby (and `git checkout master && git pull` in each)
+2. If so:
+    - `cd mspec/tool/sync`
+    - `ruby sync-rubyspec.rb --mspec mri` (until it succeeds)
+    - `ruby sync-rubyspec.rb --mspec jruby` (until it succeeds)
+    - `ruby sync-rubyspec.rb --mspec truffleruby` (until it succeeds)
+3. `cd mspec`, `git push` (or make a PR, and use `Rebase and merge`)
+4. [Check ruby/mspec CI](https://github.com/ruby/mspec/commits/master) and fix it until gets green
+
+> [!Important]
+> Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version.
+
+
+## Upstream `ruby/spec` changes in MRI, JRuby and TruffleRuby
+
+1. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb mri` (until it succeeds)
+2. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb jruby` (until it succeeds)
+3. `cd mspec/tool/sync`, `ruby sync-rubyspec.rb truffleruby` (until it succeeds)
+
+Then push the changes to the ruby/spec Git repository:
+
+```
+$ cd rubyspec
+$ git push
+```
+
+or make a PR, and use `Rebase and merge`
+
+Then check [ruby/spec CI](https://github.com/ruby/spec/commits/master) and fix until it gets green.
+
+> [!Important]
+> Whenever `sync-rubyspec.rb` exits with non-zero you should rerun it after e.g. fixing conflicts or fixing specs to pass on every tested version (in the sibling `rubyspec` directory).
+
 
 ## Downstream ruby/spec to MRI, JRuby and TruffleRuby
 
