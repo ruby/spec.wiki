@@ -67,7 +67,7 @@ rubyspec
 ```
 
 The Ruby, JRuby and TruffleRuby Git repositories will be cloned by the script into the `mspec/tool/sync` directory:
-- `mspec/tool/sync/mri`
+- `mspec/tool/sync/ruby`
 - `mspec/tool/sync/jruby`
 - `mspec/tool/sync/truffleruby`
 
