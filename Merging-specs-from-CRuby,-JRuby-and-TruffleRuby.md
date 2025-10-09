@@ -132,6 +132,8 @@ make test-bundled-gems-spec
 
 3. Push directly to `master` or make a PR (if so, make sure to merge it ASAP)
 
+4. Check the CRuby Slack channel `#alerts` or https://rubyci.org/ some time after to see if there is any failure related to ruby/spec.
+
 ### JRuby
 
 1. Do *not* `git pull`, stay on `master` as when you [started the sync and checked for mspec changes](#upstream-mspec-changes-in-mri-jruby-and-truffleruby). That way if new specs are pushed concurrently they will not be lost and just picked up by the next sync.
@@ -164,6 +166,10 @@ jt --build test fast
 4. Tag failed specs with `xsel -b | spec/mspec/tool/tag_from_output.rb` (use commit message `Add tags for new failing specs`)
 5. Make a PR
 6. The PR must be merged with a Merge Commit (to avoid losing specs pushed concurrently).
+
+### Reminder to check RubyCI
+
+See the last step of [Ruby](#ruby).
 
 ### Importing specs pushed concurrently
 
