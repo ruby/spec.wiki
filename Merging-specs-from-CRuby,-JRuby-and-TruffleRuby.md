@@ -23,9 +23,6 @@ Most of the work is already automated by the [sync-rubyspec.rb](https://github.c
 
 ## Prerequisites
 
-
-* cmake: required by TruffleRuby's build
-
 ### Install `chruby`
 
 To check locally that new specs pass on all supported Ruby versions, specs will be run on the lowest and the highest supported Ruby versions. To switch between Ruby versions a `chruby` command is used. Use https://github.com/postmodern/chruby to install it.
