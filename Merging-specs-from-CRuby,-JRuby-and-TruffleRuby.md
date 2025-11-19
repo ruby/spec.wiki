@@ -161,7 +161,7 @@ spec/mspec/tool/pull-latest-mspec-spec
 If this is your first time building TruffleRuby, see the document [Installing TruffleRuby] for prerequisites.
 
 1. Do *not* `git pull`, stay on `master` as when you [started the sync and checked for mspec changes](#upstream-mspec-changes-in-mri-jruby-and-truffleruby). That way if new specs are pushed concurrently they will not be lost and just picked up by the next sync.
-2. Read [the docs for how to build truffleruby from source and its dependencies](https://github.com/truffleruby/truffleruby/blob/master/doc/contributor/workflow.md)
+2. Read [the docs for how to build truffleruby from source and its dependencies](https://github.com/truffleruby/truffleruby/blob/master/doc/contributor/workflow.md), specifically the first 2 sections.
 3. Run the commands:
 
 ```
