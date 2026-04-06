@@ -128,8 +128,7 @@ The Ruby, JRuby and TruffleRuby Git repositories should be cloned (or reuse ones
 cd ruby
 git checkout master
 spec/mspec/tool/pull-latest-mspec-spec
-make test-spec MSPECOPT="-j"
-make test-bundled-gems-spec
+make test-spec
 ```
 
 3. Push directly to `master` or make a PR (if so, make sure to merge it ASAP)
