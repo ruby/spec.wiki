@@ -163,7 +163,7 @@ spec/mspec/tool/pull-latest-mspec-spec
 
 ```
 cd truffleruby
-git checkout -b bd/update-specs-YYYYMMDD
+git checkout -b update-specs
 spec/mspec/tool/pull-latest-mspec-spec
 jt --build test fast
 ```
